@@ -61,34 +61,32 @@ export const useSearchSuggestionCore = ({ mserver, GEO_JSON, TIMESTAMP, getAnaly
             setSuggestions(data);
         }
 
-        const logSearched = (geo) => {
+        const logSearched = (geo, thisSearch = searchValue) => {
             const userId = mserver.user?.uid;
-            if (!userId || !searchValue || loggedSearch.current[searchValue.toLowerCase()]) return;
-            loggedSearch.current[searchValue.toLowerCase()] = true;
+            if (!userId || !thisSearch || loggedSearch.current[thisSearch.toLowerCase()]) return;
+            loggedSearch.current[thisSearch.toLowerCase()] = true;
 
             mserver.batchWrite([
                 {
                     path: 'searchHistory',
                     scope: 'setOne',
                     value: {
-                        search: searchValue,
-                        user: userId,
                         _id: randomString(21),
+                        search: thisSearch,
+                        user: userId,
                         date: TIMESTAMP,
-                        ...geo?.ll ? {
-                            location: GEO_JSON(...geo.ll),
-                            country: geo.country,
-                            city: geo.city
-                        } : {}
+                        ...geo?.ll ? { location: GEO_JSON(...geo.ll) } : {},
+                        ...geo?.country ? { country: geo?.country } : {},
+                        ...geo?.city ? { city: geo?.city } : {}
                     }
                 }, {
                     path: 'searchHistoryUnique',
                     scope: 'putOne',
-                    find: { _id: `${userId} ${searchValue.toLowerCase()}` },
-                    value: { user: userId, search: searchValue, date: TIMESTAMP }
+                    find: { _id: `${userId} ${thisSearch.toLowerCase()}` },
+                    value: { user: userId, search: thisSearch, date: TIMESTAMP }
                 }
             ]);
-            logEvent(getAnalytics(), 'view_search_results', { search_term: searchValue });
+            logEvent(getAnalytics(), 'view_search_results', { search_term: thisSearch });
         }
 
         return {

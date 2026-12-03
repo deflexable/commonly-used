@@ -67,7 +67,7 @@ const transformSpacing = (node, value = []) =>
 export default TextView;
 
 /**
- * @type {import('react').FC<import('react-native').TextProps>}
+ * @type {React.FC<React.ComponentProps<typeof import('react-native').Text> & TextExtraProps>}
  */
 export const DynamicTextView = forwardRef(({ children, style, key, ...props }, ref) => {
     const [thisChildren, setThisChildren] = useState(children);
@@ -90,6 +90,7 @@ export const DynamicTextView = forwardRef(({ children, style, key, ...props }, r
     return (
         <TextView
             {...props}
+            allowFontScaling={!JSONCacher.USER_SETTINGS?.no_scale_font}
             style={finalStyle}
             children={thisChildren} />
     );

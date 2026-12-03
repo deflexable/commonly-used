@@ -10,7 +10,10 @@ const niceSerialize = (o) => {
 export async function register() {
     if (process.env.NEXT_RUNTIME === 'nodejs') {
         await import('./sso.js');
-        await import('./locale_prefiller.js');
+        await import('./locale_prefiller.js')
+            .catch(e => {
+                throw `translation err: ${e}`;
+            });
     }
 }
 
