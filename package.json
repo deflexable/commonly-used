@@ -23,5 +23,8 @@
   "bugs": {
     "url": "https://github.com/deflexable/commonly-used/issues"
   },
-  "homepage": "https://github.com/deflexable/commonly-used#readme"
+  "homepage": "https://github.com/deflexable/commonly-used#readme",
+  "bin": {
+    "bbx_rn_locale": "./dev/rn_locale.js"
+  }
 }

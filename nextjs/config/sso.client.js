@@ -1,12 +1,11 @@
 "use client"
 
-import "../client_server";
+import { auth } from "../client_server";
 import { deserializeStorage, serializeStorage, SSO_Resolution } from "../cacher";
 import { isBrowser } from "../is_browser";
 import { useEffect, useRef } from "react";
 import { useDarkMode } from "../theme_helper";
 import { appendScriptSrc, updateCookie } from "../methods.client";
-import { auth } from "../client_server";
 import { parseToken } from 'mosquito-transport-js';
 import { getAnalytics, logEvent, setUserId } from "firebase/analytics";
 import firebase_app from "../firebase_app";

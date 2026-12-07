@@ -12,12 +12,13 @@ import { useDarkMode } from "../theme_helper";
  * @property {boolean} [center]
  * @property {number | number[]} [margin]
  * @property {number | number[]} [padding]
+ * @property {boolean} [uppercase]
  */
 
 /**
  * @type {React.FC<React.ComponentProps<typeof import('react-native').Text> & TextExtraProps>}
  */
-const TextView = ({ children, style, invertColor, forceColor, forceSize, bold, center, margin, padding, ...props }) => {
+const TextView = ({ children, style, invertColor, forceColor, forceSize, bold, center, margin, padding, uppercase, ...props }) => {
     const isDarkMode = useDarkMode();
 
     const thisStyle = useMemo(() => ({
@@ -40,7 +41,9 @@ const TextView = ({ children, style, invertColor, forceColor, forceSize, bold, c
             allowFontScaling={!JSONCacher.USER_SETTINGS?.no_scale_font}
             style={thisStyle}
             {...props}>
-            {children}
+            {((uppercase || thisStyle?.textTransform === 'uppercase') && typeof children === 'string')
+                ? children.toUpperCase()
+                : children}
         </Text>
     )
 };
