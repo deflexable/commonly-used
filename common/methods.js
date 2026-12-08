@@ -103,8 +103,9 @@ export const milisToTime = (ms) => {
 
 export const hourMinuteStructure = (ms) => {
     if (ms < 3600000) return [0, Math.round(ms / 60000)];
+
     const m = (ms % 3600000) / 60000;
-    return [Math.floor(ms / 3600000), m >= 1 ? 0 : Math.round(m)];
+    return [Math.floor(ms / 3600000), Math.round(m)];
 };
 
 export const numberWithCommas = (n) => {

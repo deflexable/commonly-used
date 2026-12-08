@@ -33,13 +33,13 @@ const bannedPromise =
     getMachineCode().then(code =>
         collection(DbPath.bannedMachine)
             .findOne({ _id: code })
-            .get({ retrieval: 'no-cache-await' })
+            .get({ retrieval: 'no-cache-await', disableAuth: true })
     );
 
 const versionControlPromise =
     collection(DbPath.VERSION_CONTROL)
         .findOne({ platform: Platform.OS, version: CURRENT_APP_VERSION })
-        .get({ retrieval: 'no-cache-await' });
+        .get({ retrieval: 'no-cache-await', disableAuth: true });
 
 export const NormalScreenOptions = { presentation: 'card' };
 export const FloatingScreenOptions = {
