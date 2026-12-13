@@ -42,9 +42,14 @@ export default function ({
     const [expanded, setExpanded] = useState(),
         [expandable, setExpandable] = useState(),
         [fullHeight, setFullHeight] = useState(),
-        [elapsedHeight, setElapsedHeight] = useState();
+        [elapsedHeight, setElapsedHeight] = useState(),
+        [showFake, setShowFake] = useState();
 
     const isToggling = useRef();
+
+    useEffect(() => {
+        setShowFake(true);
+    }, []);
 
     useEffect(() => {
         if (!isNaN(fullHeight) &&
@@ -68,7 +73,7 @@ export default function ({
 
     return (
         <div style={{ position: 'relative' }}>
-            {shouldTruncate ?
+            {(shouldTruncate && showFake) ?
                 <div style={{
                     height: '0px',
                     overflow: 'hidden',

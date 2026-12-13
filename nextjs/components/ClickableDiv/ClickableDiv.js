@@ -59,3 +59,12 @@ export function ClickableBold(props) {
 export function ClickableItalic(props) {
     return makeClickable('i', props);
 }
+
+/**
+ * @param {React.ComponentProps<'a'>} props
+ * 
+ * @returns {React.JSX.Element}
+ */
+export function ClickableAnchor(props) {
+    return makeClickable('a', props);
+}

@@ -16,14 +16,16 @@ export const getGraphMetadata = ({ title, description, logoUrl, logoSize, locale
     return {
         alternates: {
             canonical: url || '',
-            languages: {
-                ...Object.fromEntries(
-                    locale_list.map(v =>
-                        [v, langy(linkCleansed.pathname, { lang: v }).concat(link.search)]
-                    )
-                ),
-                'x-default': linkCleansed.href
-            }
+            ...locale_list?.length ? {
+                languages: {
+                    ...Object.fromEntries(
+                        locale_list.map(v =>
+                            [v, langy(linkCleansed.pathname, { lang: v }).concat(link.search)]
+                        )
+                    ),
+                    'x-default': linkCleansed.href
+                }
+            } : {}
         },
         openGraph: {
             title,

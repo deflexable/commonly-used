@@ -3,11 +3,13 @@
 import { default as NextLink } from "next/link";
 import { useSearchParams } from "next/navigation";
 import { mutateLink } from "./link-middleware";
+import { useNavigation } from '../page_transition';
+import { ClickableAnchor } from "../components/ClickableDiv/ClickableDiv";
 
 /**
  * @type {typeof NextLink}
  */
-const Link = (props) => {
+const Link = ({ noindex, ...props }) => {
     const search = useSearchParams();
     const mutatedHref = mutateLink(props.href, search);
 
@@ -16,6 +18,20 @@ const Link = (props) => {
             ...props,
             href: mutatedHref
         };
+    }
+
+    if (noindex) {
+        const router = useNavigation();
+
+        const { href, ...rest } = props;
+
+        return (
+            <ClickableAnchor
+                {...rest}
+                onClick={() => {
+                    router.push(href);
+                }} />
+        );
     }
 
     return <NextLink prefetch={false} {...props} />;

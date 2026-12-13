@@ -3,7 +3,7 @@ import { simplifyCaughtError } from "simplify-error";
 import { callInternalApi } from "../monkey_patch_mhttp";
 import importer from "../importer";
 
-const { INTER_SERVER_PASSKEY } = await importer('./env.js');
+const { INTER_SERVER_PASSKEY, IS_DEV } = await importer('./env.js');
 const mserver = (await importer('./mserver.js')).default;
 
 const AsyncFunction = Object.getPrototypeOf(async function () { }).constructor;
@@ -38,7 +38,7 @@ mserver.listenHttpsRequest('server_bridging', async (req, res) => {
         }
         res.status(200).send({ data, success: true });
     } catch (error) {
-        console.error('web_bridging err:', error);
+        if (IS_DEV) console.error('web_bridging err:', error);
         if (typeof error !== 'string') {
             const { error: e, message } = simplifyCaughtError(error).simpleError;
             error = `${e || 'Error'}: ${message}`;

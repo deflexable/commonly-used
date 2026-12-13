@@ -24,6 +24,7 @@ export default function ({
     itemTextProps,
     itemRowHeight,
     hideDropIcon,
+    menuRef,
     ...restProps
 }) {
     const { styles, isDarkMode } = useStyle(dynamicStyle);
@@ -62,6 +63,7 @@ export default function ({
     return (
         <Spinner
             {...restProps}
+            ref={menuRef}
             style={conStyle}
             renderChildren={s =>
                 <View style={buttonStyle}>

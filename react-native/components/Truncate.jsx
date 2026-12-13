@@ -106,7 +106,7 @@ export function Truncate({
         overflow: 'hidden',
         ...StyleSheet.flatten(style),
         maxHeight: expanded ? undefined : flattenStyle.maxHeight
-    }), [style]);
+    }), [style, expanded, flattenStyle.maxHeight]);
 
     return (
         <View>

@@ -1,8 +1,8 @@
-import { useMemo, useState, useEffect, useRef } from 'react';
+import { useMemo, useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import { View, Pressable, useWindowDimensions, FlatList, Text, StyleSheet, Modal } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-export default function ({
+export default forwardRef(function ({
     list = [],
     selectedIndex = 0,
     onSelected,
@@ -18,7 +18,7 @@ export default function ({
     statusBarTranslucent = true,
     onOpened,
     onClosed
-}) {
+}, ref) {
     if (rowHeight !== undefined && !(rowHeight > 0))
         throw new Error(`rowHeight must be a positive number greater than 0 but got ${rowHeight}`);
     if (!Array.isArray(list) || !list.length)
@@ -38,6 +38,7 @@ export default function ({
     const { height: vh } = useWindowDimensions();
 
     const mountedOpened = useRef();
+    const pressableRef = useRef();
 
     useEffect(() => {
         if (mountedOpened.current)
@@ -165,6 +166,27 @@ export default function ({
         }
     }, [willShowMenu]);
 
+    const handlePress = e => {
+        const { pageX, locationX, pageY, locationY } = e.nativeEvent;
+        setPos([pageX - locationX, pageY - locationY]);
+        setShowDropper(true);
+    }
+
+    const manualOpen = () => {
+        pressableRef.current?.measure((x, y, width, height, pageX, pageY) => {
+            handlePress({
+                nativeEvent: {
+                    pageX: pageX + width / 2,
+                    pageY: pageY + height / 2,
+                    locationX: width / 2,
+                    locationY: height / 2
+                }
+            });
+        });
+    };
+
+    useImperativeHandle(ref, () => ({ open: manualOpen }));
+
     return (
         <View
             style={conStyle}
@@ -193,15 +215,12 @@ export default function ({
                     </Modal> : null
                 :
                 <Pressable
+                    ref={pressableRef}
                     style={styling.prefillBtn}
-                    onPress={e => {
-                        const { pageX, locationX, pageY, locationY } = e.nativeEvent;
-                        setPos([pageX - locationX, pageY - locationY]);
-                        setShowDropper(true);
-                    }} />}
+                    onPress={handlePress} />}
         </View>
     );
-}
+});
 
 const styling = {
     flexer: { flex: 1 },

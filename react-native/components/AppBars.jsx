@@ -57,14 +57,15 @@ export const AppTitleBar = function ({
     return center ? [styles.titleDefault, center && { alignItems: 'center' }] : styles.titleDefault;
   }, [styles.titleDefault, center]);
 
-  const renderStatusTint = (bannerVisible) => {
-    const shouldLightup = bannerVisible || isDarkMode;
+  const renderStatusTint = () => {
+    const shouldLightup = isDarkMode;
 
     return (
-      statusTint === false ? null :
-        statusTint === true ?
-          <StatusBarColor barStyle={(Platform.OS === 'ios' || shouldLightup) ? 'light-content' : "dark-content"} /> :
-          <StatusBarColor barStyle={shouldLightup ? 'light-content' : 'dark-content'} />
+      statusTint === false
+        ? null
+        : statusTint === true
+          ? <StatusBarColor barStyle={(Platform.OS === 'ios' || shouldLightup) ? 'light-content' : "dark-content"} />
+          : <StatusBarColor barStyle={shouldLightup ? 'light-content' : 'dark-content'} />
     );
   }
 

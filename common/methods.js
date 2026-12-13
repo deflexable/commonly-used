@@ -174,3 +174,15 @@ export function getExtension(filePath) {
 
     return filePath.slice(lastDot + 1).toLowerCase();
 };
+
+export const limitString = (t = '', limit = 70) => {
+    let relimit = t.length;
+
+    if (relimit > limit) {
+        relimit = Math.max(0, limit - 3);
+    } else {
+        limit = relimit;
+    }
+
+    return t.substring(0, relimit).padEnd(limit, '...');
+};
