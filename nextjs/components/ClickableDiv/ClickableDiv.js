@@ -1,4 +1,4 @@
-
+import './ClickableDiv.css'
 
 export function makeClickable(Item, props) {
     return (
@@ -11,7 +11,8 @@ export function makeClickable(Item, props) {
                     e.currentTarget.click();
                 }
             }}
-            {...props} />
+            {...props}
+            className={`cursorable ${props?.className || ''}`} />
     );
 }
 

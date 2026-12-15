@@ -28,7 +28,6 @@ const Link = ({ noindex, ...props }) => {
         return (
             <ClickableAnchor
                 {...rest}
-                className={`cursorable ${className || ''}`}
                 onClick={() => {
                     router.push(href);
                 }} />
