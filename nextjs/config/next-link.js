@@ -23,11 +23,12 @@ const Link = ({ noindex, ...props }) => {
     if (noindex) {
         const router = useNavigation();
 
-        const { href, ...rest } = props;
+        const { href, className, ...rest } = props;
 
         return (
             <ClickableAnchor
                 {...rest}
+                className={`cursorable ${className || ''}`}
                 onClick={() => {
                     router.push(href);
                 }} />

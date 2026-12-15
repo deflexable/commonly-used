@@ -3,9 +3,11 @@ const DEFAULT_OBJ = {
     fake: true,
     country: 'US',
     timezone: 'America/New_York',
-    city: 'New York',
+    city: 'Fake New York',
     ll: [40.7128, -74.0060]
 }
+
+const geoip = await import('geoip-lite').catch(() => null);
 
 export default function ip_lookup(headers) {
     const obj = {};
@@ -23,6 +25,20 @@ export default function ip_lookup(headers) {
             .map(v => headers[v] * 1);
 
     if (obj.ll.some(v => isNaN(v)) || !obj.country || !obj.timezone) {
+
+        if (geoip && headers.cip) {
+            const hot = geoip.lookup(headers.cip);
+
+            if (hot) {
+                return {
+                    city: hot.city,
+                    country: hot.country,
+                    timezone: hot.timezone,
+                    ll: hot.ll
+                };
+            }
+        }
+
         return DEFAULT_OBJ;
     }
 
