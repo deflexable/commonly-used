@@ -81,6 +81,18 @@ export const getLoaderData = async (context) => {
     }
 };
 
+const FAKE_GEO = {
+    fake: true,
+    country: 'US',
+    timezone: 'America/New_York',
+    city: 'Fake New York',
+    latitude: 40.7128,
+    longitude: -74.0060,
+    ip_address: '105.112.61.209'
+}
+
+const IS_DEV = process.env.NODE_ENV === 'development';
+
 const DefaultTheme = shouldBe(process.env.NEXT_PUBLIC_DEFAULT_THEME, ['light', 'dark']);
 
 /**
@@ -132,7 +144,7 @@ export const installLoaderData = async (options) => {
         const req_country = headerData.get('CF-IPCountry');
         const req_timezone = headerData.get('CF-Timezone');
         const isRobot = isbot(userAgent);
-        const thisBot = isRobot || process.env.NODE_ENV === 'development';
+        const thisBot = isRobot || IS_DEV;
 
         let userObj;
 
@@ -231,7 +243,17 @@ export const installLoaderData = async (options) => {
         const result = {
             ...userObj,
             isbot: thisBot,
-            ip_address: headerData.get(process.env.IP_NODE) || process.env.DEV_PUBLIC_IP_ADDRESS,
+            ip_address:
+                headerData.get(process.env.IP_NODE) || (
+                    IS_DEV
+                        ? process.env.DEV_PUBLIC_IP_ADDRESS
+                        : (
+                            headerData.get('x-forwarded-for') ||
+                            headerData.get('x-real-ip') ||
+                            process.env.DEV_PUBLIC_IP_ADDRESS ||
+                            FAKE_GEO.ip_address
+                        )
+                ),
             url_instance,
             locale: {
                 data: { ...commomLocale, ...mainLocale },
@@ -271,8 +293,29 @@ export const installLoaderData = async (options) => {
             'cf-timezone'
         ].forEach(node => {
             const value = headerData.get(node);
-            if (value) result.geo[node.startsWith('cf-') ? node.substring('cf-'.length).split('-').join('_') : node] = value;
+            result.geo[node.substring(3).split('-').join('_')] = value || '';
         });
+
+        if (!result.geo.iplatitude || !result.geo.iplongitude) {
+            result.geo.iplatitude = FAKE_GEO.latitude;
+            result.geo.iplongitude = FAKE_GEO.longitude;
+            result.geo.fake = true;
+        }
+
+        if (!result.geo.timezone) {
+            result.geo.timezone = FAKE_GEO.timezone;
+            result.geo.fake = true;
+        }
+
+        if (!result.geo.ipcountry) {
+            result.geo.ipcountry = FAKE_GEO.country;
+            result.geo.fake = true;
+        }
+
+        if (!result.geo.ipcity) {
+            result.geo.ipcity = FAKE_GEO.city;
+        }
+
 
         if (!options.ignoreSettle) {
             if (engine.settled) {

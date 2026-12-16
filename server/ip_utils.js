@@ -9,7 +9,15 @@ export const cleanseIP = (ip) => {
 };
 
 export const useRequestIpAssigner = (req, _, next) => {
-    req.cip = IS_DEV ? DEV_PUBLIC_IP_ADDRESS : (cleanseIP(req.headers?.[IP_NODE]) || req.ip);
+    req.cip =
+        IS_DEV
+            ? DEV_PUBLIC_IP_ADDRESS
+            : (
+                cleanseIP(req.headers?.[IP_NODE]) ||
+                cleanseIP(req.headers?.['x-forwarded-for']) ||
+                cleanseIP(req.headers?.['x-real-ip']) ||
+                req.ip
+            );
     if (req.headers) req.headers.cip = req.cip;
     next();
 };
