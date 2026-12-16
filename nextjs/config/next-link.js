@@ -23,7 +23,7 @@ const Link = ({ noindex, ...props }) => {
     if (noindex) {
         const router = useNavigation();
 
-        const { href, className, ...rest } = props;
+        const { href, ...rest } = props;
 
         return (
             <ClickableAnchor
