@@ -8,16 +8,17 @@ export const cleanseIP = (ip) => {
     return ip;
 };
 
+export const getIpAddress = headers =>
+    IS_DEV
+        ? DEV_PUBLIC_IP_ADDRESS
+        : (
+            cleanseIP(headers?.[IP_NODE]) ||
+            cleanseIP(headers?.['x-forwarded-for']) ||
+            cleanseIP(headers?.['x-real-ip'])
+        );
+
 export const useRequestIpAssigner = (req, _, next) => {
-    req.cip =
-        IS_DEV
-            ? DEV_PUBLIC_IP_ADDRESS
-            : (
-                cleanseIP(req.headers?.[IP_NODE]) ||
-                cleanseIP(req.headers?.['x-forwarded-for']) ||
-                cleanseIP(req.headers?.['x-real-ip']) ||
-                req.ip
-            );
+    req.cip = getIpAddress(req.headers);
     if (req.headers) req.headers.cip = req.cip;
     next();
 };
