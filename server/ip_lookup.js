@@ -1,3 +1,4 @@
+import { getIpAddress } from './ip_utils';
 
 const DEFAULT_OBJ = {
     fake: true,
@@ -25,10 +26,11 @@ export default function ip_lookup(headers) {
             .map(v => headers[v] * 1);
 
     if (obj.ll.some(v => isNaN(v)) || !obj.country || !obj.timezone) {
+        const ip = headers.cip || getIpAddress(headers);
 
-        if (geoip && headers.cip) {
+        if (geoip && ip) {
             try {
-                const hot = geoip.default.lookup(headers.cip);
+                const hot = geoip.default.lookup(ip);
 
                 if (hot) {
                     return {
