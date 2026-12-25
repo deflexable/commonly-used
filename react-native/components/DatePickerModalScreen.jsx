@@ -19,7 +19,7 @@ export default function ({ route: { params: { date, onDate, maximumValue, minimu
     return (
         <View style={styling.flexer}>
             <ModalScreen
-                modalRef={modalRef}
+                ref={modalRef}
                 modalBackGround={PlainModalBG}
                 modalHeight={320 + insets.bottom}
                 centered={centered}

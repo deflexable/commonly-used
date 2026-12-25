@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useMemo, useState } from 'react';
+import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Dimensions, View } from "react-native";
 import { Colors } from '@/src/utils/values';
 import listeners, { EVENT_NAMES } from '../listeners';
@@ -144,14 +144,21 @@ export const MaxModalWidth = 750;
 /**
  * @type {AppModal}
  */
-export const ModalScreen = ({ modalRef, onClosed, autoOpen = true, ...restProps }) => {
+export const ModalScreen = forwardRef(({ onClosed, autoOpen = true, ...restProps }, ref) => {
   const navigation = useNavigation();
+  const modalRef = useRef();
+
+  useImperativeHandle(ref, () => ({
+    open: () => modalRef.current.open(),
+    close: () => modalRef.current.close(),
+    middleSnap: () => modalRef.current.middleSnap()
+  }), []);
 
   useEffect(() => {
     if (autoOpen)
-      requestIdleCallback(() => {
+      requestAnimationFrame(() => {
         modalRef.current.open();
-      }, { timeout: 70 });
+      });
   }, []);
 
   return (
@@ -165,7 +172,7 @@ export const ModalScreen = ({ modalRef, onClosed, autoOpen = true, ...restProps 
         }} />
     </View>
   );
-}
+});
 
 const styling = {
   flexer: { flex: 1 }

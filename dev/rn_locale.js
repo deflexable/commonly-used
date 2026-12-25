@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import { readFile, writeFile } from "fs/promises";
 import { resolve } from 'path';
 import { SUPPORTED_LANGUAGES } from "core/common_values.js";
